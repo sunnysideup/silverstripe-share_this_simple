@@ -23,7 +23,7 @@ class ShareThisSimpleProvider extends ModelData
 
     //change to 'SocialMediaDescription'
 
-    protected $hashTagArray = [];
+    protected $hashTagsArray = [];
 
     protected $mentionsArray = [];
 
@@ -130,7 +130,7 @@ class ShareThisSimpleProvider extends ModelData
         return $this;
     }
 
-    public function setImageMethods(string $a): self
+    public function setImageMethods(array $a): self
     {
         $this->imageMethods = $a;
 
@@ -480,7 +480,7 @@ class ShareThisSimpleProvider extends ModelData
             //do nothing
         } else {
             $imageMethods = Config::inst()->get(
-                'ShareThisSimpleProvider',
+                self::class,
                 'image_methods'
             );
         }
@@ -489,7 +489,7 @@ class ShareThisSimpleProvider extends ModelData
             foreach ($imageMethods as $imageMethod) {
                 if ($this->object->hasMethod($imageMethod)) {
                     $imageField = $imageMethod . 'ID';
-                    if ($this->{$imageField}) {
+                    if ($this->object->{$imageField}) {
                         $image = $this->object->{$imageMethod}();
                         if ($image && $image->exists()) {
                             $media = $image->AbsoluteLink();
@@ -513,7 +513,7 @@ class ShareThisSimpleProvider extends ModelData
             $descriptionMethod = $this->descriptionMethod;
             if (! $descriptionMethod) {
                 $descriptionMethod = Config::inst()->get(
-                    'ShareThisSimpleProvider',
+                    self::class,
                     'description_method'
                 );
             }
